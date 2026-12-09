@@ -1,0 +1,159 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大圓扣四個小圓之後</title><style>
+:root{--bg:#E8F0E3;--pine:#23412D;--slate:#4B504B;--line:#C9D8C4;--accent:#6E8F5E;--card:#fff;--btn:#23412D;--btntext:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1C221E;--pine:#E4ECE0;--slate:#D7DCD5;--line:#3A443D;--accent:#9CBF8A;--card:#26302A;--btn:#9CBF8A;--btntext:#1C221E}}
+:root[data-theme="dark"]{--bg:#1C221E;--pine:#E4ECE0;--slate:#D7DCD5;--line:#3A443D;--accent:#9CBF8A;--card:#26302A;--btn:#9CBF8A;--btntext:#1C221E}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--slate);font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;line-height:1.6;display:flex;flex-direction:column}
+.stage{position:relative;flex:1;min-height:0}
+.slide{position:absolute;inset:0;padding:clamp(12px,2.2vw,28px) clamp(16px,3vw,40px) 8px;display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .35s ease,transform .35s ease,visibility 0s .35s;overflow:auto}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .35s ease}
+.slide.back{transform:translateX(-24px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px rgba(35,65,45,.10)}
+.title{display:flex;align-items:baseline;gap:12px;padding:clamp(10px,1.4vw,16px) 24px;margin-bottom:clamp(10px,1.6vw,18px);
+  background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 14px rgba(35,65,45,.10)}
+.title h2{margin:0;color:var(--pine);font-size:clamp(22px,2.8vw,40px)}.tag{white-space:nowrap;color:var(--accent);font-size:clamp(13px,1.2vw,18px)}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:43fr 57fr;gap:clamp(12px,1.8vw,22px)}
+.text{padding:clamp(14px,2vw,28px);display:flex;align-items:center;overflow:auto}
+.text ul{margin:0;padding-left:1.1em}.text li{font-size:clamp(17px,1.9vw,28px);margin:.45em 0}.text li::marker{color:var(--accent)}
+.right{display:flex;flex-direction:column;min-height:0}
+figure{margin:0;border:4px solid var(--card);border-radius:10px;overflow:hidden;box-shadow:0 4px 14px rgba(35,65,45,.15)}
+figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.cap{margin:clamp(10px,1.4vw,16px) 0 0;padding:12px 18px;font-size:clamp(14px,1.25vw,18px);flex:1;display:flex;align-items:center}
+.bar{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 16px 14px;flex-wrap:wrap}
+.bar button{font:inherit;font-size:16px;border:0;border-radius:999px;padding:10px 20px;background:var(--btn);color:var(--btntext);cursor:pointer;min-width:120px}
+.bar button:disabled{opacity:.35;cursor:default}
+.bar button.ghost{background:transparent;color:var(--pine);border:1px solid var(--line);min-width:0;padding:10px 14px}
+.count{font-variant-numeric:tabular-nums;color:var(--pine);font-weight:700;min-width:64px;text-align:center}
+.vlink{font-size:16px;color:var(--pine);border:1px solid var(--line);border-radius:999px;padding:9px 16px;text-decoration:none}
+.bar select{font:inherit;font-size:14px;max-width:240px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--slate)}
+.progress{height:4px;background:var(--line)}.progress i{display:block;height:100%;background:var(--accent);transition:width .35s ease}
+@media (max-width:820px){.grid{grid-template-columns:1fr;flex:none}.cap{flex:none}.bar select{display:none}.bar button{min-width:0;padding:10px 16px}}
+@media (prefers-reduced-motion:reduce){.slide,.slide.on,.progress i{transition:none}}
+</style></head><body>
+<div class="progress"><i id="prog"></i></div>
+<main class="stage" id="stage"><section class="slide on" data-i="0" aria-hidden="false">
+<header class="title"><h2>大圓扣四個小圓之後</h2><span class="tag">課例研究</span></header>
+<div class="grid"><div class="card text"><ul><li>六年級數學公開課</li><li>學習共同體課例研究</li><li>授課教師：王文瑾老師</li><li>雙溪國小｜2026.12.09</li></ul></div>
+<div class="right"><figure><img src="images/slide_1.jpg" alt="大圓扣四個小圓之後"></figure>
+<p class="card cap">兩人一張圖：一人用紅筆把圖切成四份，一人用平板計算機驗算。</p></div></div></section><section class="slide" data-i="1" aria-hidden="true">
+<header class="title"><h2>本課任務：求塗色部分面積</h2><span class="tag">課例背景</span></header>
+<div class="grid"><div class="card text"><ul><li>大圓半徑 10 公分，內有四個半徑 5 公分的小圓。</li><li>四個小圓兩兩重疊，形成四片「葉子」。</li><li>學生已學過扇形扣三角形，筆記本上留著這些圖形。</li></ul></div>
+<div class="right"><figure><img src="images/slide_2.jpg" alt="本課任務：求塗色部分面積"></figure>
+<p class="card cap">課前筆記：四分之一圓、等腰直角三角形、弓形的剪貼紀錄，是本課要提取的舊經驗。</p></div></div></section><section class="slide" data-i="2" aria-hidden="true">
+<header class="title"><h2>課堂流程（約 53 分鐘）</h2><span class="tag">課例背景</span></header>
+<div class="grid"><div class="card text"><ul><li>02–10 分：讀圖、定策略、兩人一組計算。</li><li>10–29 分：全班檢視失敗，轉向算白色部分。</li><li>29–37 分：兩組上台說明不同的計算路徑。</li><li>37–53 分：剪圓片轉動切割，拼出正方形。</li></ul></div>
+<div class="right"><figure><img src="images/slide_3.jpg" alt="課堂流程（約 53 分鐘）"></figure>
+<p class="card cap">分工方式：兩人一張學習單，一人負責寫，另一人拿平板做計算；藍筆書寫，出錯改用紅筆。</p></div></div></section><section class="slide" data-i="3" aria-hidden="true">
+<header class="title"><h2>事實一：「10怎麼知道的？」</h2><span class="tag">學習事實｜描述</span></header>
+<div class="grid"><div class="card text"><ul><li>老師先問：大圓面積、小圓面積能算嗎？</li><li>學生從圖上看出大圓半徑 10，推得小圓半徑 5。</li><li>老師追問依據，再把問題推向：葉子能算嗎？</li></ul></div>
+<div class="right"><figure><img src="images/slide_4.jpg" alt="事實一：「10怎麼知道的？」"></figure>
+<p class="card cap">04:21　老師：「10怎麼知道的？……所以小圓的半徑是5。所以大圓小圓面積能算是嗎？那葉子能算嗎？」</p></div></div></section><section class="slide" data-i="4" aria-hidden="true">
+<header class="title"><h2>事實二：「怎麼完全沒了？」</h2><span class="tag">學習事實｜描述</span></header>
+<div class="grid"><div class="card text"><ul><li>一組照直覺算：大圓 314 扣四個小圓 78.5×4。</li><li>結果是 0，老師把這個失敗拿到全班面前。</li><li>學生說出原因：小圓有重疊。</li></ul></div>
+<div class="right"><figure><img src="images/slide_5.jpg" alt="事實二：「怎麼完全沒了？」"></figure>
+<p class="card cap">10:41　老師：「欸！兩個相減會變成全部都沒了欸……怎麼完全沒了？」學生：「因為小圓有重疊。」</p></div></div></section><section class="slide" data-i="5" aria-hidden="true">
+<header class="title"><h2>事實三：「它都不是」</h2><span class="tag">學習事實｜描述</span></header>
+<div class="grid"><div class="card text"><ul><li>葉子補回來之後，中間仍有一塊算不出來。</li><li>它不是扇形、圓形，也不是三角形。</li><li>老師宣告這條路不行，請全班先停下來想。</li></ul></div>
+<div class="right"><figure><img src="images/slide_6.jpg" alt="事實三：「它都不是」"></figure>
+<p class="card cap">11:40　老師：「好像有點小尷尬對不對……它是扇形、圓形、三角？它都不是。那可能大圓減四個小圓不行，那我們先停下來，一起思考一下。」</p></div></div></section><section class="slide" data-i="6" aria-hidden="true">
+<header class="title"><h2>事實四：「哪個地方是多餘的？」</h2><span class="tag">學習事實｜描述</span></header>
+<div class="grid"><div class="card text"><ul><li>老師喚起舊經驗：碰到難看的圖，先找多餘處。</li><li>學生說出：四分之一圓扣掉等腰直角三角形。</li><li>得到的正好是半片葉子。</li></ul></div>
+<div class="right"><figure><img src="images/slide_7.jpg" alt="事實四：「哪個地方是多餘的？」"></figure>
+<p class="card cap">12:22　老師：「這個圖裡面哪個地方是多餘的？」學生：「四分之一圓……扣掉等腰，就等於半片葉。」</p></div></div></section><section class="slide" data-i="7" aria-hidden="true">
+<header class="title"><h2>事實五：焦點從葉子轉向白色</h2><span class="tag">學習事實｜描述</span></header>
+<div class="grid"><div class="card text"><ul><li>老師問：白色的地方是多餘的嗎？能算嗎？</li><li>一組上台說明：先算出半片葉子，再去扣。</li><li>全班爭論要扣兩片還是四片葉子。</li></ul></div>
+<div class="right"><figure><img src="images/slide_8.jpg" alt="事實五：焦點從葉子轉向白色"></figure>
+<p class="card cap">14:44　老師：「我要的是白色那一塊。」學生：「就扣掉葉子。」老師：「幾個葉子？」學生：「兩個。」「四個。」</p></div></div></section><section class="slide" data-i="8" aria-hidden="true">
+<header class="title"><h2>事實六：「你的邏輯是什麼？」</h2><span class="tag">學習事實｜描述</span></header>
+<div class="grid"><div class="card text"><ul><li>一位學生寫滿算式，同伴卻看不懂。</li><li>老師不代為解釋，而是請他說給同伴聽。</li><li>同伴要一行一行對照數字。</li></ul></div>
+<div class="right"><figure><img src="images/slide_9.jpg" alt="事實六：「你的邏輯是什麼？」"></figure>
+<p class="card cap">21:12　老師：「你們在算什麼東西？你的邏輯是什麼？我要讓他解釋喔，你可以讓他解釋。」</p></div></div></section><section class="slide" data-i="9" aria-hidden="true">
+<header class="title"><h2>事實七：「19.625是扇形的面積」</h2><span class="tag">學習事實｜描述</span></header>
+<div class="grid"><div class="card text"><ul><li>兩位學生對 19.6 是不是半片葉子起了爭執。</li><li>一人指出：19.625 是四分之一扇形，不是葉子。</li><li>數字被拉回到圖上的哪一塊。</li></ul></div>
+<div class="right"><figure><img src="images/slide_10.jpg" alt="事實七：「19.625是扇形的面積」"></figure>
+<p class="card cap">24:07　學生 A：「這個半片葉子不是19.6嗎？」學生 B：「19.625是這個扇形的面積。」</p></div></div></section><section class="slide" data-i="10" aria-hidden="true">
+<header class="title"><h2>事實八：一路算到白色 200</h2><span class="tag">學習事實｜描述</span></header>
+<div class="grid"><div class="card text"><ul><li>第一組把學習單貼上黑板，用圖像標示每一步。</li><li>半片葉 7.125×4＝28.5，小圓扣掉得 50。</li><li>白色共四塊 50，大圓 314 扣 200＝114。</li></ul></div>
+<div class="right"><figure><img src="images/slide_11.jpg" alt="事實八：一路算到白色 200"></figure>
+<p class="card cap">31:56　老師：「他們在算四分之一扇形扣掉三角形，會得到這一個地方，半片葉子……7.125……所以乘以4，28.5……得到了50。」</p></div></div></section><section class="slide" data-i="11" aria-hidden="true">
+<header class="title"><h2>事實九：「同方向，但有點不一樣」</h2><span class="tag">學習事實｜描述</span></header>
+<div class="grid"><div class="card text"><ul><li>第二組把四個半圓合成兩個圓，得 157。</li><li>再加上八小塊空白，一樣得到白色 200。</li><li>老師並置兩組做法，指出步驟有點多。</li></ul></div>
+<div class="right"><figure><img src="images/slide_12.jpg" alt="事實九：「同方向，但有點不一樣」"></figure>
+<p class="card cap">36:52　老師：「他們做了一個很單純的事情，跟〔第一組〕是同方向，但有點不一樣……一樣最後還是拿大的扣全部的白色。」</p></div></div></section><section class="slide" data-i="12" aria-hidden="true">
+<header class="title"><h2>事實十：「葉子跑到外面去了」</h2><span class="tag">學習事實｜描述</span></header>
+<div class="grid"><div class="card text"><ul><li>老師發下剪好的小圓與葉子，請各組改變圖形。</li><li>有組只把原圖重拼，有組開始轉動圓片。</li><li>轉動後，葉子移到外面，剛好貼合外框。</li></ul></div>
+<div class="right"><figure><img src="images/slide_13.jpg" alt="事實十：「葉子跑到外面去了」"></figure>
+<p class="card cap">41:47　老師：「這一組是把它直接放在這上面，開始轉轉轉……你有看到那個葉子的地方怎麼了嗎？」學生：「葉子跑到外面去了。」</p></div></div></section><section class="slide" data-i="13" aria-hidden="true">
+<header class="title"><h2>事實十一：拼出一個正方形</h2><span class="tag">學習事實｜描述</span></header>
+<div class="grid"><div class="card text"><ul><li>一組把葉子補到凸出處，白色變成正方形。</li><li>沒有邊長，學生改用對角線：直徑 20。</li><li>20×20÷2＝200，大圓 314 扣掉得 114。</li></ul></div>
+<div class="right"><figure><img src="images/slide_14.jpg" alt="事實十一：拼出一個正方形"></figure>
+<p class="card cap">48:37　學生：「正方形。」老師：「他沒有邊長怎麼辦？」學生：「就是裡面的直徑……20……400，400再除以2，200。」</p></div></div></section><section class="slide" data-i="14" aria-hidden="true">
+<header class="title"><h2>事實十二：「很難想像出來」</h2><span class="tag">學習事實｜描述</span></header>
+<div class="grid"><div class="card text"><ul><li>老師請全班比較：計算法和切割法哪個簡單？</li><li>學生說切割法計算簡單，但很難想像出來。</li><li>計算法難在計算，但已被計算機代勞。</li></ul></div>
+<div class="right"><figure><img src="images/slide_15.jpg" alt="事實十二：「很難想像出來」"></figure>
+<p class="card cap">50:12　老師：「他的計算是最簡單，但他難在哪裡？」學生：「很難想像出來。」老師：「上面的難在哪裡？」學生：「計算。」</p></div></div></section><section class="slide" data-i="15" aria-hidden="true">
+<header class="title"><h2>詮釋一：失敗成為共有的跳板</h2><span class="tag">詮釋</span></header>
+<div class="grid"><div class="card text"><ul><li>「大圓扣四小圓」是多數人的直覺，結果是 0。</li><li>老師沒有糾正，而是讓全班一起看見失敗。</li><li>伸展跳躍的起點，正是這個卡住的時刻。</li></ul></div>
+<div class="right"><figure><img src="images/slide_16.jpg" alt="詮釋一：失敗成為共有的跳板"></figure>
+<p class="card cap">對應事實二、三、四：從「怎麼完全沒了」到「哪個地方是多餘的」，全班共享同一個困境，再一起提取舊經驗。</p></div></div></section><section class="slide" data-i="16" aria-hidden="true">
+<header class="title"><h2>詮釋二：數字要回到圖上</h2><span class="tag">詮釋</span></header>
+<div class="grid"><div class="card text"><ul><li>19.6、7.125、50、200，每個數字都要對到一塊。</li><li>同伴之間的追問，讓數字背後的圖形被說清楚。</li><li>互惠學習發生在「我看不懂你的算式」之後。</li></ul></div>
+<div class="right"><figure><img src="images/slide_17.jpg" alt="詮釋二：數字要回到圖上"></figure>
+<p class="card cap">對應事實六、七、八：學習單「用圖像表示計算的思考方向」，讓每一步算式旁都有一個小圖。</p></div></div></section><section class="slide" data-i="17" aria-hidden="true">
+<header class="title"><h2>詮釋三：從計算走向看見結構</h2><span class="tag">詮釋</span></header>
+<div class="grid"><div class="card text"><ul><li>前兩組用扣除法，答案正確但步驟繁多。</li><li>動手轉動圓片，讓圖形的對稱與等積被看見。</li><li>學生自己說出兩種方法各自難在哪裡。</li></ul></div>
+<div class="right"><figure><img src="images/slide_18.jpg" alt="詮釋三：從計算走向看見結構"></figure>
+<p class="card cap">對應事實九到十二：從「全部扣白色」到「把圖形切割」，最後回到「各自難在哪裡」的比較。</p></div></div></section><section class="slide" data-i="18" aria-hidden="true">
+<header class="title"><h2>反思：給下一次的設計</h2><span class="tag">反思</span></header>
+<div class="grid"><div class="card text"><ul><li>失敗分享後，留一段小組重新討論的時間。</li><li>發表時讓學生自己說明，減少教師轉述。</li><li>切割教具每組一套，讓每人都能動手。</li><li>課末讓學生寫下：我選哪一種方法，為什麼。</li></ul></div>
+<div class="right"><figure><img src="images/slide_19.jpg" alt="反思：給下一次的設計"></figure>
+<p class="card cap">觀察：切割活動時葉子數量有限，部分組別等待教具；發表段多由教師代為說明學生的算式。</p></div></div></section><section class="slide" data-i="19" aria-hidden="true">
+<header class="title"><h2>看到困難的圖，先冷靜</h2><span class="tag">結語</span></header>
+<div class="grid"><div class="card text"><ul><li>本課的挑戰偏向國中題目，學生成功跳了上去。</li><li>答案都是 114，但抵達的路不只一條。</li><li>老師的收尾：看到困難，先冷靜。</li></ul></div>
+<div class="right"><figure><img src="images/slide_20.jpg" alt="看到困難的圖，先冷靜"></figure>
+<p class="card cap">51:57　老師：「看到困難的東西，我們要學孔明一樣，要幹嘛？……要冷靜。冷靜就解決了很多的問題了。」</p></div></div></section></main>
+<nav class="bar" aria-label="翻頁">
+<button id="prev" aria-label="上一頁">‹ 上一頁</button>
+<span class="count" id="count" aria-live="polite"></span>
+<button id="next" aria-label="下一頁">下一頁 ›</button>
+<select id="jump" aria-label="跳到指定頁"><option value="0">1. 大圓扣四個小圓之後</option><option value="1">2. 本課任務：求塗色部分面積</option><option value="2">3. 課堂流程（約 53 分鐘）</option><option value="3">4. 事實一：「10怎麼知道的？」</option><option value="4">5. 事實二：「怎麼完全沒了？」</option><option value="5">6. 事實三：「它都不是」</option><option value="6">7. 事實四：「哪個地方是多餘的？」</option><option value="7">8. 事實五：焦點從葉子轉向白色</option><option value="8">9. 事實六：「你的邏輯是什麼？」</option><option value="9">10. 事實七：「19.625是扇形的面積」</option><option value="10">11. 事實八：一路算到白色 200</option><option value="11">12. 事實九：「同方向，但有點不一樣」</option><option value="12">13. 事實十：「葉子跑到外面去了」</option><option value="13">14. 事實十一：拼出一個正方形</option><option value="14">15. 事實十二：「很難想像出來」</option><option value="15">16. 詮釋一：失敗成為共有的跳板</option><option value="16">17. 詮釋二：數字要回到圖上</option><option value="17">18. 詮釋三：從計算走向看見結構</option><option value="18">19. 反思：給下一次的設計</option><option value="19">20. 看到困難的圖，先冷靜</option></select>
+<button class="ghost" id="fs" aria-label="全螢幕">全螢幕</button>
+<a class="vlink" href="videos.html">▶ 精彩片段</a>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')], N=slides.length;
+const $=id=>document.getElementById(id);
+let cur=0;
+function show(i,fromHash){
+  i=Math.max(0,Math.min(N-1,i)); if(i===cur&&slides[i].classList.contains('on'))return render();
+  const back=i<cur;
+  slides.forEach((s,k)=>{const on=k===i;s.classList.toggle('on',on);s.classList.toggle('back',!on&&back);s.setAttribute('aria-hidden',on?'false':'true');});
+  cur=i; slides[i].scrollTop=0; render();
+  if(!fromHash) history.replaceState(null,'','#'+(i+1));
+}
+function render(){
+  $('count').textContent=(cur+1)+' / '+N; $('prev').disabled=cur===0; $('next').disabled=cur===N-1;
+  $('jump').value=cur; $('prog').style.width=((cur+1)/N*100)+'%';
+}
+$('prev').onclick=()=>show(cur-1); $('next').onclick=()=>show(cur+1);
+$('jump').onchange=e=>show(+e.target.value);
+$('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}catch(e){}};
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT')return;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(cur+1);}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home')show(0); else if(e.key==='End')show(N-1);
+});
+let x0=null,y0=null;
+$('stage').addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+$('stage').addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)show(cur+(dx<0?1:-1));x0=null;},{passive:true});
+function fromHash(){const n=parseInt(location.hash.slice(1),10);show(Number.isFinite(n)?n-1:0,true);}
+window.addEventListener('hashchange',fromHash);
+cur=-1; fromHash();
+</script>
+</body></html>
